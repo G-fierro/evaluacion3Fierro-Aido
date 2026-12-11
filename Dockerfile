@@ -9,16 +9,17 @@ COPY src ./src
 RUN mvn -B -q package -DskipTests
 
 # ---------- Etapa 2: imagen final ----------
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:21-jre
 WORKDIR /app
 
-RUN addgroup -S user && adduser -S -G user user
+RUN groupadd --gid 10001 app \
+    && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
 
-COPY --from=build --chown=user:user /app/target/*.jar app.jar
+COPY --from=build --chown=app:app /app/target/*.jar app.jar
 
 ENV APP_ENV=production
 EXPOSE 3001
 
-USER user
+USER app
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
