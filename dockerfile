@@ -9,16 +9,16 @@ COPY src ./src
 RUN mvn -B -q package -DskipTests
 
 # ---------- Etapa 2: imagen final ----------
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-RUN addgroup -S appuser && adduser -S -G appuser appuser
+RUN addgroup -S user && adduser -S -G user user
 
-COPY --from=build --chown=appuser:appuser /app/target/*.jar app.jar
+COPY --from=build --chown=user:user /app/target/*.jar app.jar
 
 ENV APP_ENV=production
 EXPOSE 3001
 
-USER appuser
+USER user
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
