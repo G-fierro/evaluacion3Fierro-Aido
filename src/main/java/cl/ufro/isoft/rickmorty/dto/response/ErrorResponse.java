@@ -1,4 +1,4 @@
 package cl.ufro.isoft.rickmorty.dto.response;
 
-public class ErrorResponse {
+public record ErrorResponse(String error) {
 }
