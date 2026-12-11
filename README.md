@@ -22,7 +22,8 @@ Incluye:
 
 Complete esta tabla antes de comenzar:
 
-| Integrante | Usuario GitHub | Desafíos |
-|------------|----------------|----------|
-|            |                | 1 y 3    |
-|            |                | 2 y 4    |
+| Integrante   | Usuario GitHub | Desafíos |
+|--------------|----------------|----------|
+|Gabriel Fierro|G-fierro        | 1 y 3    |
+|Diego Aido    |DiegoDzn        | 2 y 4    |
+
